@@ -1,0 +1,68 @@
+:root {
+  --font-family-base: "Pretendard", "Noto Sans KR", Arial, sans-serif;
+  --font-size-base: 14px;
+  --font-size-title: 24px;
+  --font-size-grid: 13px;
+  --font-size-button: 14px;
+  --line-height-base: 1.5;
+  --grid-header-color: #e8f0f2;
+  --grid-selected-row-color: #fff7cc;
+  --disabled-field-color: #f3f4f6;
+  --grid-row-height: 34px;
+  --grid-header-height: 36px;
+  --color-primary: #14535a;
+  --color-primary-hover: #0f444a;
+  --color-accent: #2f80aa;
+  --color-background: #f6f8fb;
+  --color-surface: #ffffff;
+  --color-border: #d9dee8;
+  --color-text: #1f2937;
+  --color-text-muted: #6b7280;
+  --color-heading: #14535a;
+  --color-workbench-background: #eef2f6;
+  --color-tab-background: #c8d4ff;
+  --color-tab-surface: #e7ecff;
+  --color-tab-active: #fff8e8;
+  --color-action-background: #fff2df;
+  --color-action-border: #d2b88c;
+  --color-panel-border: #cbd5e1;
+  --color-panel-divider: #d9e2ec;
+  --color-panel-soft: #fbfcfe;
+  --login-panel-accent: linear-gradient(90deg, #14535a, #2f80aa 52%, #b45309);
+  --radius-md: 6px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+}
+
+body.theme-blue {
+  --color-primary: #1d4ed8;
+  --color-primary-hover: #1e40af;
+  --color-accent: #38bdf8;
+  --color-heading: #1e3a8a;
+  --color-background: #f5f8ff;
+  --color-workbench-background: #eef4ff;
+  --color-tab-background: #c7d7fe;
+  --color-tab-surface: #e8efff;
+  --color-tab-active: #eff6ff;
+  --color-action-background: #eef5ff;
+  --color-action-border: #b7c9f2;
+  --color-panel-soft: #fbfdff;
+  --login-panel-accent: linear-gradient(90deg, #1d4ed8, #38bdf8 52%, #475569);
+}
+
+body.theme-gray {
+  --color-primary: #475569;
+  --color-primary-hover: #334155;
+  --color-accent: #64748b;
+  --color-heading: #334155;
+  --color-background: #f5f6f8;
+  --color-workbench-background: #eef0f3;
+  --color-tab-background: #d6dbe3;
+  --color-tab-surface: #eef1f5;
+  --color-tab-active: #ffffff;
+  --color-action-background: #f3f4f6;
+  --color-action-border: #cbd5e1;
+  --color-panel-soft: #fafafa;
+  --login-panel-accent: linear-gradient(90deg, #334155, #64748b 52%, #94a3b8);
+}
