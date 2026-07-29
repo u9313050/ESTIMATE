@@ -25,6 +25,7 @@ type MultiWindowWorkbenchProps = {
   menuItems: MenuItem[];
   reopenToken: number;
   requestedWindowPath: string | null;
+  dashboardResetToken: number;
   onActivePathChange: (path: string) => void;
 };
 
@@ -52,6 +53,7 @@ export default function MultiWindowWorkbench({
   menuItems,
   reopenToken,
   requestedWindowPath,
+  dashboardResetToken,
   onActivePathChange
 }: MultiWindowWorkbenchProps) {
   const firstWindow = menuItems.find((item) => item.path === activePath) ?? menuItems[0];
@@ -59,7 +61,20 @@ export default function MultiWindowWorkbench({
   const [actionsByPath, setActionsByPath] = useState<Record<string, WindowActions>>({});
   const [allWindowsClosed, setAllWindowsClosed] = useState(false);
   const lastReopenTokenRef = useRef(reopenToken);
+  const lastDashboardResetTokenRef = useRef(dashboardResetToken);
   const { hasPermission } = usePermissions();
+
+  useEffect(() => {
+    if (dashboardResetToken === lastDashboardResetTokenRef.current) return;
+
+    lastDashboardResetTokenRef.current = dashboardResetToken;
+    const dashboard = menuItems.find((item) => item.path === "/dashboard");
+    if (!dashboard) return;
+
+    setAllWindowsClosed(false);
+    setWindows([dashboard]);
+    onActivePathChange(dashboard.path);
+  }, [dashboardResetToken, menuItems, onActivePathChange]);
 
   const activeWindow = windows.find((item) => item.path === activePath) ?? windows[0] ?? (allWindowsClosed ? undefined : firstWindow);
 

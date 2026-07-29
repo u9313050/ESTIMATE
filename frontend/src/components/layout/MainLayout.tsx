@@ -22,6 +22,7 @@ const menuItems = [
 function MainLayoutContent() {
   const [opened, setOpened] = useState(true);
   const [windowOpenToken, setWindowOpenToken] = useState(0);
+  const [dashboardResetToken, setDashboardResetToken] = useState(0);
   const [requestedWindowPath, setRequestedWindowPath] = useState<string | null>(null);
   const navigate = useNavigate();
   const location = useLocation();
@@ -34,6 +35,12 @@ function MainLayoutContent() {
   const fallbackPath = permittedMenuItems[0]?.path ?? "/dashboard";
   const activePath = permittedMenuItems.some((item) => item.path === location.pathname) ? location.pathname : fallbackPath;
 
+  const openDashboardOnly = () => {
+    setRequestedWindowPath("/dashboard");
+    setDashboardResetToken((value) => value + 1);
+    navigate("/dashboard");
+  };
+
   useEffect(() => {
     if (!isLoading && location.pathname !== activePath) {
       navigate(activePath, { replace: true });
@@ -43,7 +50,15 @@ function MainLayoutContent() {
   const drawerContent = useMemo(
     () => (
       <aside className="app-sidebar">
-        <div className="app-sidebar__brand">견적서 관리</div>
+        <button
+          type="button"
+          className="app-sidebar__brand"
+          aria-label="Open dashboard"
+          title="Open dashboard"
+          onClick={openDashboardOnly}
+        >
+          <img src="/assets/mpls-logo.png" alt="Estimate management system" />
+        </button>
         <List
           dataSource={permittedMenuItems}
           keyExpr="path"
@@ -59,7 +74,7 @@ function MainLayoutContent() {
         />
       </aside>
     ),
-    [navigate, permittedMenuItems]
+    [navigate, openDashboardOnly, permittedMenuItems]
   );
 
   return (
@@ -96,6 +111,7 @@ function MainLayoutContent() {
             menuItems={permittedMenuItems}
             reopenToken={windowOpenToken}
             requestedWindowPath={requestedWindowPath}
+            dashboardResetToken={dashboardResetToken}
             onActivePathChange={(path) => navigate(path)}
           />
         </main>

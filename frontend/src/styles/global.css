@@ -68,9 +68,30 @@ body:has(> dx-license) .app-shell {
 }
 
 .app-sidebar__brand {
-  padding: var(--space-lg) var(--space-md);
-  font-size: 18px;
-  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 72px;
+  padding: var(--space-md);
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: transparent;
+  cursor: pointer;
+}
+
+.app-sidebar__brand img {
+  display: block;
+  width: min(178px, 100%);
+  height: auto;
+  object-fit: contain;
+}
+
+.app-sidebar__brand:hover,
+.app-sidebar__brand:focus-visible {
+  background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
 }
 
 .app-content {
