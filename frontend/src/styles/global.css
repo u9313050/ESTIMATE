@@ -1265,6 +1265,94 @@ body:has(> dx-license) .app-shell {
   display: none !important;
 }
 
+/* Keep paging centered at the bottom of every shared grid panel. */
+.grid-panel,
+.permission-panel {
+  display: flex !important;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.grid-panel .dx-datagrid,
+.permission-panel .dx-datagrid {
+  display: flex !important;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  height: 100% !important;
+}
+
+.grid-panel .dx-datagrid .dx-datagrid-rowsview,
+.permission-panel .dx-datagrid .dx-datagrid-rowsview {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.grid-panel .dx-datagrid-pager,
+.permission-panel .dx-datagrid-pager {
+  flex: 0 0 auto;
+  margin-top: auto;
+}
+
+/* Keep the pagination footer anchored to the bottom of its grid panel. */
+.grid-panel,
+.permission-panel {
+  display: flex !important;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.grid-panel .dx-datagrid,
+.permission-panel .dx-datagrid {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100% !important;
+}
+
+/* Keep the pager in a stable bottom strip even when only a few rows exist. */
+.grid-panel,
+.permission-panel {
+  display: flex !important;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.grid-panel > :last-child,
+.permission-panel > :last-child {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.grid-panel .dx-datagrid,
+.permission-panel .dx-datagrid {
+  height: 100% !important;
+}
+
+/* Keep the pager in a stable bottom strip even when only a few rows exist. */
+.grid-panel,
+.permission-panel {
+  display: flex !important;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.grid-panel > .dx-widget,
+.permission-panel > .dx-widget,
+.grid-panel > :last-child,
+.permission-panel > :last-child {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.grid-panel .dx-datagrid,
+.permission-panel .dx-datagrid {
+  height: 100% !important;
+}
+
 .dx-datagrid-headers .dx-header-row > td {
   background: var(--grid-header-color);
   color: var(--color-heading);
