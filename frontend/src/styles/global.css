@@ -257,7 +257,7 @@ body:has(> dx-license) .app-shell {
 }
 
 .page--fill .dx-datagrid {
-  height: 100%;
+  height: auto;
 }
 
 .page--fill .dx-datagrid .dx-datagrid-rowsview {
@@ -354,7 +354,8 @@ body:has(> dx-license) .app-shell {
 .permission-panel .dx-datagrid {
   width: 100%;
   max-width: 100%;
-  height: 100%;
+  height: auto;
+  align-self: start;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
@@ -1243,6 +1244,11 @@ body:has(> dx-license) .app-shell {
   color: #475569;
   font-size: 12px;
   font-weight: 800;
+}
+
+.grid-panel .dx-datagrid-pager,
+.permission-panel .dx-datagrid-pager {
+  justify-content: center;
 }
 
 .dx-datagrid-headers .dx-header-row > td {

@@ -5,6 +5,7 @@ import { useWindowActions } from "../components/layout/windowActions";
 import { createScreen, deleteScreen, fetchScreens, updateScreen, type ManagedScreen } from "../services/screenService";
 import { useScreenPermission } from "../stores/permissionStore";
 import { useGridSettings } from "../hooks/useGridSettings";
+import { getGridHeight, getGridPageSize } from "../hooks/useGridPagination";
 import { showMessage } from "../utils/notify";
 
 const useOptions = [
@@ -26,6 +27,8 @@ export default function ScreenManagementPage() {
   const permission = useScreenPermission("/screens");
   const gridSettings = useGridSettings();
   const [screens, setScreens] = useState<ManagedScreen[]>([]);
+  const gridPageSize = getGridPageSize(screens.length, gridSettings.gridPageSize);
+  const gridHeight = getGridHeight(screens.length, gridPageSize);
   const [selectedScreen, setSelectedScreen] = useState<ManagedScreen | null>(null);
 
   const loadScreens = useCallback(async () => {
@@ -136,6 +139,8 @@ export default function ScreenManagementPage() {
           ref={gridRef}
           dataSource={screens}
           keyExpr="screenId"
+          width="100%"
+          height={gridHeight}
           showBorders
           columnAutoWidth
           focusedRowEnabled
@@ -176,8 +181,14 @@ export default function ScreenManagementPage() {
             cancelRowChanges: "취소"
           }}
         />
-        <Paging pageSize={gridSettings.gridPageSize} />
-        <Pager visible showPageSizeSelector allowedPageSizes={[10, 20, 50, 100]} />
+          <Paging pageSize={gridPageSize} />
+          <Pager
+            visible
+            displayMode="full"
+            showNavigationButtons
+            showPageSizeSelector={false}
+            showInfo={false}
+          />
         <Column dataField="screenId" caption="ID" allowEditing={false} width={80} cssClass="grid-cell-readonly" />
         <Column dataField="screenCode" caption="화면 코드" width={160} />
         <Column dataField="screenName" caption="화면명" width={180} />

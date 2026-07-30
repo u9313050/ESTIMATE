@@ -11,6 +11,7 @@ import {
 } from "../services/permissionService";
 import { useScreenPermission } from "../stores/permissionStore";
 import { useGridSettings } from "../hooks/useGridSettings";
+import { getGridHeight, getGridPageSize } from "../hooks/useGridPagination";
 import { showMessage } from "../utils/notify";
 
 const ynToBoolean = (value: "Y" | "N") => value === "Y";
@@ -41,6 +42,10 @@ export default function PermissionManagementPage() {
   const [users, setUsers] = useState<PermissionUser[]>([]);
   const [selectedUserId, setSelectedUserId] = useState<number | null>(null);
   const [permissions, setPermissions] = useState<PermissionRow[]>([]);
+  const userGridPageSize = getGridPageSize(users.length, gridSettings.gridPageSize);
+  const permissionGridPageSize = getGridPageSize(permissions.length, gridSettings.gridPageSize);
+  const userGridHeight = getGridHeight(users.length, userGridPageSize);
+  const permissionGridHeight = getGridHeight(permissions.length, permissionGridPageSize);
 
   const selectedUser = users.find((user) => user.userId === selectedUserId) ?? null;
   const isAdmin = selectedUser?.roleCode === "ADMIN";
@@ -164,6 +169,8 @@ export default function PermissionManagementPage() {
             className="permission-user-grid"
             dataSource={users}
             keyExpr="userId"
+            width="100%"
+            height={userGridHeight}
             showBorders
             focusedRowEnabled
             focusedRowKey={selectedUserId ?? undefined}
@@ -174,8 +181,14 @@ export default function PermissionManagementPage() {
           >
             <FilterRow visible={gridSettings.gridShowFilterRow} />
             <Sorting mode={gridSettings.gridAllowSorting ? "single" : "none"} />
-            <Paging pageSize={gridSettings.gridPageSize} />
-            <Pager visible showPageSizeSelector allowedPageSizes={[10, 20, 50, 100]} />
+          <Paging pageSize={userGridPageSize} />
+          <Pager
+            visible
+            displayMode="full"
+            showNavigationButtons
+            showPageSizeSelector={false}
+            showInfo={false}
+          />
             <Column dataField="loginId" caption="로그인 ID" minWidth={150} />
             <Column dataField="userName" caption="이름" width={120} />
             <Column dataField="roleCode" caption="권한" width={90} />
@@ -192,6 +205,8 @@ export default function PermissionManagementPage() {
             ref={gridRef}
             dataSource={permissions}
             keyExpr="screenId"
+            width="100%"
+            height={permissionGridHeight}
             showBorders
             columnAutoWidth
             focusedRowEnabled
@@ -217,8 +232,14 @@ export default function PermissionManagementPage() {
             <Editing mode="batch" allowUpdating={!isAdmin && screenPermission.save} />
             <FilterRow visible={gridSettings.gridShowFilterRow} />
             <Sorting mode={gridSettings.gridAllowSorting ? "single" : "none"} />
-            <Paging pageSize={gridSettings.gridPageSize} />
-            <Pager visible showPageSizeSelector allowedPageSizes={[10, 20, 50, 100]} />
+          <Paging pageSize={permissionGridPageSize} />
+          <Pager
+            visible
+            displayMode="full"
+            showNavigationButtons
+            showPageSizeSelector={false}
+            showInfo={false}
+          />
             <Column dataField="screenCode" caption="화면 코드" allowEditing={false} width={160} cssClass="grid-cell-readonly" />
             <Column dataField="screenName" caption="화면명" allowEditing={false} width={180} cssClass="grid-cell-readonly" />
             <Column dataField="screenPath" caption="URL 경로" allowEditing={false} minWidth={220} cssClass="grid-cell-readonly" />

@@ -5,6 +5,7 @@ import { useWindowActions } from "../components/layout/windowActions";
 import { createCustomer, deleteCustomer, fetchCustomers, updateCustomer, type ManagedCustomer } from "../services/customerService";
 import { useScreenPermission } from "../stores/permissionStore";
 import { useGridSettings } from "../hooks/useGridSettings";
+import { getGridHeight, getGridPageSize } from "../hooks/useGridPagination";
 import { showMessage } from "../utils/notify";
 
 const useOptions = [
@@ -28,6 +29,8 @@ export default function CustomerManagementPage() {
   const permission = useScreenPermission("/customers");
   const gridSettings = useGridSettings();
   const [customers, setCustomers] = useState<ManagedCustomer[]>([]);
+  const gridPageSize = getGridPageSize(customers.length, gridSettings.gridPageSize);
+  const gridHeight = getGridHeight(customers.length, gridPageSize);
   const [selectedCustomer, setSelectedCustomer] = useState<ManagedCustomer | null>(null);
 
   const loadCustomers = useCallback(async () => {
@@ -141,7 +144,7 @@ export default function CustomerManagementPage() {
           dataSource={customers}
           keyExpr="customerId"
           width="100%"
-          height="100%"
+          height={gridHeight}
           showBorders
           columnAutoWidth={false}
           allowColumnResizing
@@ -185,8 +188,14 @@ export default function CustomerManagementPage() {
               cancelRowChanges: "취소"
             }}
           />
-          <Paging pageSize={gridSettings.gridPageSize} />
-          <Pager visible showPageSizeSelector allowedPageSizes={[10, 20, 50, 100]} />
+          <Paging pageSize={gridPageSize} />
+          <Pager
+            visible
+            displayMode="full"
+            showNavigationButtons
+            showPageSizeSelector={false}
+            showInfo={false}
+          />
           <Column dataField="customerId" caption="ID" allowEditing={false} width={80} cssClass="grid-cell-readonly" />
           <Column dataField="customerName" caption="고객사명" width={180} />
           <Column dataField="businessNo" caption="사업자번호" width={150} />

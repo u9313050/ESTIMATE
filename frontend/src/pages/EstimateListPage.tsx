@@ -15,6 +15,7 @@ import {
 } from "../services/estimateService";
 import { useScreenPermission } from "../stores/permissionStore";
 import { useGridSettings } from "../hooks/useGridSettings";
+import { getGridHeight, getGridPageSize } from "../hooks/useGridPagination";
 import { showMessage } from "../utils/notify";
 
 const statusOptions = [
@@ -31,7 +32,9 @@ const today = () => new Date().toISOString().slice(0, 10);
 export default function EstimateListPage() {
   const permission = useScreenPermission("/estimates");
   const gridSettings = useGridSettings();
-  const [estimates, setEstimates] = useState<ManagedEstimate[]>([]);
+const [estimates, setEstimates] = useState<ManagedEstimate[]>([]);
+  const gridPageSize = getGridPageSize(estimates.length, gridSettings.gridPageSize);
+  const gridHeight = getGridHeight(estimates.length, gridPageSize);
   const [selectedEstimate, setSelectedEstimate] = useState<ManagedEstimate | null>(null);
   const [editorEstimate, setEditorEstimate] = useState<ManagedEstimate | null>(null);
   const [isEditorOpen, setIsEditorOpen] = useState(false);
@@ -193,7 +196,7 @@ export default function EstimateListPage() {
           dataSource={estimates}
           keyExpr="estimateId"
           width="100%"
-          height="100%"
+          height={gridHeight}
           showBorders
           columnAutoWidth={false}
           allowColumnResizing
@@ -205,8 +208,14 @@ export default function EstimateListPage() {
           <Scrolling mode="standard" showScrollbar="always" useNative={false} />
           <FilterRow visible={gridSettings.gridShowFilterRow} />
           <Sorting mode={gridSettings.gridAllowSorting ? "single" : "none"} />
-          <Paging pageSize={gridSettings.gridPageSize} />
-          <Pager visible showPageSizeSelector allowedPageSizes={[10, 20, 50, 100]} />
+          <Paging pageSize={gridPageSize} />
+          <Pager
+            visible
+            displayMode="full"
+            showNavigationButtons
+            showPageSizeSelector={false}
+            showInfo={false}
+          />
           <Column
             caption=""
             width={52}

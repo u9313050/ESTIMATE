@@ -17,6 +17,7 @@ import { useWindowActions } from "../components/layout/windowActions";
 import { resetUserPassword, deleteUser, fetchUsers, updateUser, type ManagedUser } from "../services/userService";
 import { useScreenPermission } from "../stores/permissionStore";
 import { useGridSettings } from "../hooks/useGridSettings";
+import { getGridHeight, getGridPageSize } from "../hooks/useGridPagination";
 import { showMessage } from "../utils/notify";
 
 const roleOptions = [
@@ -34,6 +35,8 @@ export default function UserManagementPage() {
   const permission = useScreenPermission("/users");
   const gridSettings = useGridSettings();
   const [users, setUsers] = useState<ManagedUser[]>([]);
+  const gridPageSize = getGridPageSize(users.length, gridSettings.gridPageSize);
+  const gridHeight = getGridHeight(users.length, gridPageSize);
   const [passwordTarget, setPasswordTarget] = useState<ManagedUser | null>(null);
   const [isPasswordSaving, setIsPasswordSaving] = useState(false);
   const [selectedUser, setSelectedUser] = useState<ManagedUser | null>(null);
@@ -148,6 +151,8 @@ export default function UserManagementPage() {
           ref={gridRef}
           dataSource={users}
           keyExpr="userId"
+          width="100%"
+          height={gridHeight}
           showBorders
           columnAutoWidth
           focusedRowEnabled
@@ -209,8 +214,14 @@ export default function UserManagementPage() {
             cancelRowChanges: "취소"
           }}
         />
-          <Paging pageSize={gridSettings.gridPageSize} />
-          <Pager visible showPageSizeSelector allowedPageSizes={[10, 20, 50, 100]} />
+          <Paging pageSize={gridPageSize} />
+          <Pager
+            visible
+            displayMode="full"
+            showNavigationButtons
+            showPageSizeSelector={false}
+            showInfo={false}
+          />
         <Column dataField="userId" caption="ID" allowEditing={false} width={80} cssClass="grid-cell-readonly" />
         <Column dataField="loginId" caption="로그인 ID" allowEditing={false} cssClass="grid-cell-readonly" />
         <Column dataField="userName" caption="이름" />

@@ -5,6 +5,7 @@ import { useWindowActions } from "../components/layout/windowActions";
 import { createItem, deleteItem, fetchItems, updateItem, type ManagedItem } from "../services/itemService";
 import { useScreenPermission } from "../stores/permissionStore";
 import { useGridSettings } from "../hooks/useGridSettings";
+import { getGridHeight, getGridPageSize } from "../hooks/useGridPagination";
 import { showMessage } from "../utils/notify";
 
 const useOptions = [
@@ -31,6 +32,8 @@ export default function ItemManagementPage() {
   const permission = useScreenPermission("/items");
   const gridSettings = useGridSettings();
   const [items, setItems] = useState<ManagedItem[]>([]);
+  const gridPageSize = getGridPageSize(items.length, gridSettings.gridPageSize);
+  const gridHeight = getGridHeight(items.length, gridPageSize);
   const [selectedItem, setSelectedItem] = useState<ManagedItem | null>(null);
 
   const loadItems = useCallback(async () => {
@@ -146,7 +149,7 @@ export default function ItemManagementPage() {
           dataSource={items}
           keyExpr="itemId"
           width="100%"
-          height="100%"
+          height={gridHeight}
           showBorders
           columnAutoWidth={false}
           allowColumnResizing
@@ -190,8 +193,14 @@ export default function ItemManagementPage() {
               cancelRowChanges: "취소"
             }}
           />
-          <Paging pageSize={gridSettings.gridPageSize} />
-          <Pager visible showPageSizeSelector allowedPageSizes={[10, 20, 50, 100]} />
+          <Paging pageSize={gridPageSize} />
+          <Pager
+            visible
+            displayMode="full"
+            showNavigationButtons
+            showPageSizeSelector={false}
+            showInfo={false}
+          />
           <Column dataField="itemId" caption="ID" allowEditing={false} width={80} cssClass="grid-cell-readonly" />
           <Column dataField="itemCode" caption="품목 코드" width={150} />
           <Column dataField="itemName" caption="품목명" width={180} />
