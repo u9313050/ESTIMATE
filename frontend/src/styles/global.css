@@ -1248,7 +1248,21 @@ body:has(> dx-license) .app-shell {
 
 .grid-panel .dx-datagrid-pager,
 .permission-panel .dx-datagrid-pager {
-  justify-content: center;
+  display: flex !important;
+  width: 100% !important;
+  justify-content: center !important;
+}
+
+.grid-panel .dx-datagrid-pager .dx-pages,
+.permission-panel .dx-datagrid-pager .dx-pages {
+  margin-inline: 0 !important;
+}
+
+.grid-panel .dx-datagrid-pager .dx-page-sizes,
+.permission-panel .dx-datagrid-pager .dx-page-sizes,
+.grid-panel .dx-datagrid-pager .dx-info,
+.permission-panel .dx-datagrid-pager .dx-info {
+  display: none !important;
 }
 
 .dx-datagrid-headers .dx-header-row > td {
